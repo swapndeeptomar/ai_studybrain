@@ -17,7 +17,8 @@ import {
     ListTree,
     Layers,
     FileEdit,
-    MessageSquare
+    MessageSquare,
+    Video
 } from "lucide-react"
 import { Button } from "../ui/button"
 import { useAuth } from "../../context/AuthContext"
@@ -94,6 +95,7 @@ export default function DashboardLayout() {
         { name: "Notes", href: "/notes", icon: FileEdit },
         { name: "Quizzes", href: "/quizzes", icon: CheckSquare },
         { name: "Chat with PDF", href: "/chat", icon: MessageSquare },
+        { name: "Visual Aid", href: "/visual-aid", icon: Video },
         { name: "Interviews", href: "/interviews", icon: Mic },
         { name: "Analytics", href: "/analytics", icon: BarChart2 },
     ]

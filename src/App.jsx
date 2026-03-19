@@ -25,6 +25,7 @@ import DashboardLayout from './components/layout/DashboardLayout'
 import Support2 from './pages/Support2'
 import Analytics from './pages/Analytics'
 import Documentation from './pages/Documentation'
+import VisualAid from './pages/VisualAid'
 // Scroll To Top Component
 const ScrollToTop = () => {
   const { pathname } = useLocation()
@@ -55,7 +56,7 @@ const AppContent = () => {
   const location = useLocation()
 
   // Routes where the public Navbar should be hidden
-  const hideNavbarRoutes = ['/login', '/register', '/dashboard', '/documents', '/summary', '/flashcards', '/notes', '/quizzes', '/chat', '/interviews', '/settings', '/support', '/analytics', '/documentation']
+  const hideNavbarRoutes = ['/login', '/register', '/dashboard', '/documents', '/summary', '/flashcards', '/notes', '/quizzes', '/chat', '/interviews', '/settings', '/support', '/analytics', '/documentation', '/visual-aid']
 
   // Only hide if the route perfectly matches a hidden route root (to prevent `/support` from hiding `/support2`)
   const shouldShowNavbar = !hideNavbarRoutes.some(route => {
@@ -94,6 +95,7 @@ const AppContent = () => {
             <Route path="/quizzes" element={<Quizzes />} />
             <Route path="/chat" element={<Chat />} />
             <Route path="/interviews" element={<Interviews />} />
+            <Route path="/visual-aid" element={<VisualAid />} />
             <Route path="/settings" element={<Settings />} />
             <Route path="/support" element={<Support />} />
             <Route path="/analytics" element={<Analytics />} />
