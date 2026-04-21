@@ -26,6 +26,18 @@ import Support2 from './pages/Support2'
 import Analytics from './pages/Analytics'
 import Documentation from './pages/Documentation'
 import VisualAid from './pages/VisualAid'
+
+const DocumentationWrapper = () => {
+  const { isAuthenticated } = useAuth()
+  if (isAuthenticated) {
+    return (
+      <DashboardLayout>
+        <Documentation />
+      </DashboardLayout>
+    )
+  }
+  return <Documentation />
+}
 // Scroll To Top Component
 const ScrollToTop = () => {
   const { pathname } = useLocation()
@@ -55,6 +67,7 @@ const ProtectedRoute = ({ children }) => {
 const AppContent = () => {
   const location = useLocation()
 
+  const { isAuthenticated } = useAuth()
   // Routes where the public Navbar should be hidden
   const hideNavbarRoutes = ['/login', '/register', '/dashboard', '/documents', '/summary', '/flashcards', '/notes', '/quizzes', '/chat', '/interviews', '/settings', '/support', '/analytics', '/documentation', '/visual-aid']
 
@@ -63,7 +76,7 @@ const AppContent = () => {
     // Specifically allow /support2 to show the navbar
     if (location.pathname === '/support2') return false;
     return location.pathname.startsWith(route);
-  })
+  }) || (location.pathname === '/documentation' && !isAuthenticated)
 
   return (
     <div className="min-h-screen bg-background font-sans antialiased text-foreground selection:bg-primary/20 flex flex-col">
@@ -79,6 +92,7 @@ const AppContent = () => {
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="/support2" element={<Support2 />} />
+          <Route path="/documentation" element={<DocumentationWrapper />} />
 
           {/* Protected Routes */}
           <Route element={
@@ -99,7 +113,6 @@ const AppContent = () => {
             <Route path="/settings" element={<Settings />} />
             <Route path="/support" element={<Support />} />
             <Route path="/analytics" element={<Analytics />} />
-            <Route path="/documentation" element={<Documentation />} />
           </Route>
         </Routes>
       </main>

@@ -17,10 +17,13 @@ import {
     LayoutDashboard
 } from "lucide-react"
 import { Card, CardContent } from "../components/ui/card"
+import { useAuth } from "../context/AuthContext"
 
 export default function Documentation() {
+    const { isAuthenticated } = useAuth()
+    
     return (
-        <div className="max-w-7xl mx-auto space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-500">
+        <div className={`max-w-7xl mx-auto px-4 ${isAuthenticated ? "py-6" : "pt-32 pb-20"} space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-500`}>
             {/* Header Area */}
             <div className="flex flex-col gap-4">
                 <div className="flex items-center gap-4">

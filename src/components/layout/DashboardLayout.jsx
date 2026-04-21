@@ -26,7 +26,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar"
 import { useRazorpay } from "../../hooks/useRazorpay"
 import api from "../../services/api"
 
-export default function DashboardLayout() {
+export default function DashboardLayout({ children }) {
     const { user, logout } = useAuth()
     const navigate = useNavigate()
     const { processPayment, isProcessing } = useRazorpay()
@@ -275,7 +275,7 @@ export default function DashboardLayout() {
 
                 {/* Page Content Outlet */}
                 <div className="flex-1 overflow-auto p-6 md:p-8">
-                    <Outlet />
+                    {children || <Outlet />}
                 </div>
             </main>
         </div>
